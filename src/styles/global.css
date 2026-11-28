@@ -652,6 +652,8 @@ h3,
   perspective: 1400px;
   min-height: 0;
   touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
   /* the record size follows the room the stage really has (cqh), so short screens
      and open browser toolbars shrink it instead of pushing it into the text */
   container-type: size;
