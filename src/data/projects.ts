@@ -105,16 +105,20 @@ export const projects: Project[] = [
       role: 'UX/UI Designer, UX Researcher',
       services: 'Dashboard design',
       overview: [
-        'The legal filing team worked in a legacy system and a manually updated Excel spreadsheet. The system itself was too complex for daily use: every piece of information sat in the same table layout with the same weight, and the people using it spend their whole day there. There wasn’t one cause, so I treated each problem separately.',
+        'Caixa’s legal filing team worked across a legacy system and an Excel sheet someone updated by hand. The system was too complex for daily use: every field sat in one table at the same visual weight. I treated it as several problems, not one.',
+        'Team: me as the only designer, 2 developers and 4 product managers.',
       ],
       discovery: [
-        'I ran three rounds of user research directly with the filing team before opening Figma. I needed to know which fields people checked constantly, which ones they only needed now and then, and where the process broke down under the daily workload. Card sorting in Maze with 10 users, in three tiers, showed that only 4 of 24 requested fields were used every day. That distinction became the backbone of the whole redesign.',
+        'Before opening Figma, I ran three rounds of research with the filing team. The stakeholder asked for 24 real-time fields, so I asked which ones they opened first on a Monday. Card sorting in Maze with 10 users, in three tiers, answered it: only 4 of the 24 were used every day.',
+        'Then engineering ran the numbers and came back with a database limit. Showing all 24 fields in real time wasn’t an option either way.',
       ],
       solution: [
-        'The dashboard brings both sources into one view. A request for 24 real-time fields became 4 quick filters for what people use daily, with the other 20 in an advanced panel. Navigation moved to tabs, and every screen was rebuilt with Caixa’s design system components.',
+        'The 4 daily fields became quick filters, and the other 20 moved to an advanced panel. Navigation moved to tabs (Contract, Parties, Assets, Other). Both data sources now sit in one dashboard.',
+        'The screens didn’t follow the bank’s design system, so I rebuilt them with Caixa’s components. While doing that, I audited the components with the two developers and found 16 missing and 12 broken. The missing ones were built, some by me and the rest by teammates, and the broken ones were fixed. That cut the developers’ rework.',
       ],
       result: [
-        'The dashboard shipped to strong praise from both the product owner and the people who use it every day, replacing a fragmented, error-prone workflow with a single source of truth. It’s part of a wider effort across Caixa’s ecosystem of 100+ legacy products, where the same tension between data density and usability keeps coming back.',
+        'I followed the dashboard through build, QA and release. The product owner and the daily users signed off. Across my Maze usability tests at Caixa, average task success was 86.5%, with 5 users per project.',
+        'What I’d measure next: time to file a case, before and after. We didn’t have that baseline.',
       ],
     },
     pt: {
@@ -124,16 +128,20 @@ export const projects: Project[] = [
       role: 'UX/UI Designer, UX Researcher',
       services: 'Design de dashboard',
       overview: [
-        'O time de protocolo judicial trabalhava num sistema legado e numa planilha de Excel atualizada à mão. O próprio sistema era complexo demais para o uso diário: todas as informações ficavam no mesmo layout de tabela, com o mesmo peso, e as pessoas que o usam passam o dia inteiro nele. Não havia uma causa única, então tratei cada problema separadamente.',
+        'O time de protocolo judicial da Caixa trabalhava entre um sistema legado e uma planilha de Excel atualizada à mão. O sistema era complexo demais para o uso diário: todos os campos ficavam numa tabela só, com o mesmo peso visual. Tratei isso como vários problemas, não como um só.',
+        'Time: o design só comigo, 2 desenvolvedores e 4 product managers.',
       ],
       discovery: [
-        'Fiz três rodadas de pesquisa diretamente com o time antes de abrir o Figma. Precisava entender quais campos eram consultados o tempo todo, quais eram usados só de vez em quando e onde o processo quebrava no volume do dia a dia. Um card sorting no Maze com 10 usuários, em três níveis, mostrou que só 4 dos 24 campos solicitados eram usados todos os dias. Essa distinção virou a espinha dorsal do redesign.',
+        'Antes de abrir o Figma, fiz três rodadas de pesquisa com o time de protocolo. O stakeholder pediu 24 campos em tempo real, então perguntei quais eles abriam primeiro numa segunda-feira. Um card sorting no Maze com 10 usuários, em três níveis, respondeu: só 4 dos 24 eram usados todos os dias.',
+        'Depois a engenharia fez as contas e voltou com um limite de banco de dados. Mostrar os 24 campos em tempo real não era viável de nenhum jeito.',
       ],
       solution: [
-        'O dashboard reúne as duas fontes numa única visão. Um pedido de 24 campos em tempo real virou 4 filtros rápidos para o que as pessoas usam todos os dias, com os outros 20 num painel avançado. A navegação passou para abas, e todas as telas foram reconstruídas com os componentes do design system da Caixa.',
+        'Os 4 campos diários viraram filtros rápidos, e os outros 20 foram para um painel avançado. A navegação passou para abas (Contrato, Partes, Bens, Outros). As duas fontes de dados agora ficam num só dashboard.',
+        'As telas não seguiam o design system do banco, então as reconstruí com os componentes da Caixa. Nesse processo, auditei os componentes com os dois desenvolvedores e encontramos 16 faltando e 12 com defeito. Os que faltavam foram construídos, alguns por mim e o resto por colegas, e os com defeito foram corrigidos. Isso reduziu o retrabalho dos desenvolvedores.',
       ],
       result: [
-        'O dashboard foi entregue com elogios do product owner e de quem usa a plataforma todos os dias, substituindo um fluxo fragmentado e sujeito a erros por uma fonte única de informação. Ele faz parte de um esforço maior no ecossistema da Caixa, com mais de 100 produtos legados, onde a mesma tensão entre densidade de dados e usabilidade aparece o tempo todo.',
+        'Acompanhei o dashboard da construção ao QA e ao lançamento. O product owner e os usuários do dia a dia aprovaram. Nos meus testes de usabilidade no Maze na Caixa, a taxa média de sucesso nas tarefas foi de 86,5%, com 5 usuários por projeto.',
+        'O que eu mediria a seguir: o tempo para protocolar um caso, antes e depois. Não tínhamos essa linha de base.',
       ],
     },
   },
