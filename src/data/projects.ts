@@ -47,7 +47,7 @@ export const projects: Project[] = [
     label: '#a7d8fb',
     en: {
       title: 'Design System for GIM Estratégias Digitais',
-      subtitle: 'A self-initiated Figma system that cut wireframe production time by 60%',
+      subtitle: 'A self-initiated Figma system that cut wireframe production time by 57%',
       client: 'GIM',
       role: 'Product Designer (self-initiated)',
       services: 'Design system creation',
@@ -64,12 +64,12 @@ export const projects: Project[] = [
         'I presented the system to the team and to leadership, walked everyone through it in a live session, and set a clear expectation: new projects build from the library first, and only create new components when the library genuinely has a gap.',
       ],
       result: [
-        'I measured delivery time before and after using sprint retrospective data. Wireframe production dropped from seven days to three, a 60% reduction. The system kept running after I moved into a senior role, and the team still used it after I left.',
+        'I measured delivery time before and after using sprint retrospective data. Wireframe production dropped from seven days to three, a 57% reduction. The system kept running after I moved into a senior role, and the team still used it after I left.',
       ],
     },
     pt: {
       title: 'Design System para a GIM Estratégias Digitais',
-      subtitle: 'Um sistema no Figma, criado por iniciativa própria, que reduziu em 60% o tempo de produção de wireframes',
+      subtitle: 'Um sistema no Figma, criado por iniciativa própria, que reduziu em 57% o tempo de produção de wireframes',
       client: 'GIM',
       role: 'Product Designer (iniciativa própria)',
       services: 'Criação de design system',
@@ -86,7 +86,7 @@ export const projects: Project[] = [
         'Apresentei o sistema ao time e à liderança, conduzi uma sessão ao vivo mostrando como usá-lo e combinei uma regra clara: projetos novos partem da biblioteca, e componentes novos só nascem quando existe uma lacuna de verdade.',
       ],
       result: [
-        'Medi o tempo de entrega antes e depois com dados das retrospectivas. A produção de wireframes caiu de sete para três dias, uma redução de 60%. O sistema seguiu rodando quando assumi uma função sênior, e o time continuou usando depois que saí da empresa.',
+        'Medi o tempo de entrega antes e depois com dados das retrospectivas. A produção de wireframes caiu de sete para três dias, uma redução de 57%. O sistema seguiu rodando quando assumi uma função sênior, e o time continuou usando depois que saí da empresa.',
       ],
     },
   },
@@ -109,7 +109,7 @@ export const projects: Project[] = [
         'Team: me as the only designer, 2 developers and 4 product managers.',
       ],
       discovery: [
-        'Before opening Figma, I ran three rounds of research with the filing team. The stakeholder asked for 24 real-time fields, so I asked which ones they opened first on a Monday. Card sorting in Maze with 10 users, in three tiers, answered it: only 4 of the 24 were used every day.',
+        'Before opening Figma, I ran three rounds of research with the filing team. The stakeholder asked for 24 real-time fields, so I asked which ones they opened first on a Monday. Card sorting in Maze with 5 users, in three tiers, answered it: only 4 of the 24 were used every day.',
         'Then engineering ran the numbers and came back with a database limit. Showing all 24 fields in real time wasn’t an option either way.',
       ],
       solution: [
@@ -132,7 +132,7 @@ export const projects: Project[] = [
         'Time: o design só comigo, 2 desenvolvedores e 4 product managers.',
       ],
       discovery: [
-        'Antes de abrir o Figma, fiz três rodadas de pesquisa com o time de protocolo. O stakeholder pediu 24 campos em tempo real, então perguntei quais eles abriam primeiro numa segunda-feira. Um card sorting no Maze com 10 usuários, em três níveis, respondeu: só 4 dos 24 eram usados todos os dias.',
+        'Antes de abrir o Figma, fiz três rodadas de pesquisa com o time de protocolo. O stakeholder pediu 24 campos em tempo real, então perguntei quais eles abriam primeiro numa segunda-feira. Um card sorting no Maze com 5 usuários, em três níveis, respondeu: só 4 dos 24 eram usados todos os dias.',
         'Depois a engenharia fez as contas e voltou com um limite de banco de dados. Mostrar os 24 campos em tempo real não era viável de nenhum jeito.',
       ],
       solution: [
@@ -207,7 +207,7 @@ export const projects: Project[] = [
     label: '#e9a07c',
     en: {
       title: 'Bioeconomia Brasil',
-      subtitle: 'A platform where five languages, including Arabic right-to-left, all feel equally native',
+      subtitle: 'A platform where four languages, including Arabic right-to-left, all feel equally native',
       client: 'GIZ, via GIM',
       role: 'Developer and Product Designer, end to end: from briefing to launch and ongoing maintenance',
       services: 'Product design, web design, multilingual content structure, RTL layout, WordPress implementation, localisation coordination',
@@ -216,18 +216,18 @@ export const projects: Project[] = [
         'The Brazil–Germany Cooperation for Sustainable Development needed a digital home for its bioeconomy initiative in the Amazon, a programme connecting producers, seed guardians, researchers and institutional partners. The site had to work just as clearly for a Brazilian smallholder as for a German policy reader.',
       ],
       discovery: [
-        'The main constraint was language. The platform had to serve five languages, Portuguese, English, French, German and Arabic, without any of them feeling like an afterthought. Arabic in particular meant designing for right-to-left reading from the first layout.',
+        'The main constraint was language. The platform had to serve four languages, Portuguese, English, German and Arabic, without any of them feeling like an afterthought. Arabic in particular meant designing for right-to-left reading from the first layout.',
       ],
       solution: [
-        'I wrote the core English content myself and coordinated the translation approval flow with stakeholders across languages and time zones. In Figma, I built the component system with language variants from the start, so right-to-left had the same support as the other four languages. I implemented the localised versions directly in WordPress and tested each language’s typography and spacing separately, since what worked in Portuguese often broke in Arabic.',
+        'I wrote the core English content myself and coordinated the translation approval flow with stakeholders across languages and time zones. In Figma, I built the component system with language variants from the start, so right-to-left had the same support as the other three languages. I implemented the localised versions directly in WordPress and tested each language’s typography and spacing separately, since what worked in Portuguese often broke in Arabic.',
       ],
       result: [
-        'The platform is now GIZ’s public hub for the bioeconomy programme, with content, testimonials and publications navigable natively in all five languages.',
+        'The platform is now GIZ’s public hub for the bioeconomy programme, with content, testimonials and publications navigable natively in all four languages.',
       ],
     },
     pt: {
       title: 'Bioeconomia Brasil',
-      subtitle: 'Uma plataforma em que cinco idiomas, incluindo o árabe da direita para a esquerda, soam igualmente nativos',
+      subtitle: 'Uma plataforma em que quatro idiomas, incluindo o árabe da direita para a esquerda, soam igualmente nativos',
       client: 'GIZ, via GIM',
       role: 'Desenvolvedor e Product Designer, de ponta a ponta: do briefing ao lançamento e à manutenção',
       services: 'Product design, web design, estrutura de conteúdo multilíngue, layout RTL, implementação em WordPress, coordenação de localização',
@@ -236,13 +236,13 @@ export const projects: Project[] = [
         'A Cooperação Brasil–Alemanha para o Desenvolvimento Sustentável precisava de uma casa digital para sua iniciativa de bioeconomia na Amazônia, um programa que conecta produtores, guardiões de sementes, pesquisadores e parceiros institucionais. O site tinha que funcionar com a mesma clareza para um pequeno produtor brasileiro e para um leitor de políticas públicas na Alemanha.',
       ],
       discovery: [
-        'A principal restrição era o idioma. A plataforma precisava atender cinco idiomas, português, inglês, francês, alemão e árabe, sem que nenhum parecesse um improviso. O árabe, em especial, exigia pensar a leitura da direita para a esquerda desde o primeiro layout.',
+        'A principal restrição era o idioma. A plataforma precisava atender quatro idiomas, português, inglês, alemão e árabe, sem que nenhum parecesse um improviso. O árabe, em especial, exigia pensar a leitura da direita para a esquerda desde o primeiro layout.',
       ],
       solution: [
-        'Escrevi o conteúdo base em inglês e coordenei o fluxo de aprovação das traduções com pessoas de vários idiomas e fusos horários. No Figma, construí o sistema de componentes com variantes de idioma desde o início, para que a leitura da direita para a esquerda tivesse o mesmo suporte dos outros quatro idiomas. Implementei as versões localizadas direto no WordPress e testei a tipografia e o espaçamento de cada idioma separadamente, em vez de supor que o que funcionava em português funcionaria em árabe.',
+        'Escrevi o conteúdo base em inglês e coordenei o fluxo de aprovação das traduções com pessoas de vários idiomas e fusos horários. No Figma, construí o sistema de componentes com variantes de idioma desde o início, para que a leitura da direita para a esquerda tivesse o mesmo suporte dos outros três idiomas. Implementei as versões localizadas direto no WordPress e testei a tipografia e o espaçamento de cada idioma separadamente, em vez de supor que o que funcionava em português funcionaria em árabe.',
       ],
       result: [
-        'Hoje a plataforma é o hub público da GIZ para o programa de bioeconomia, com conteúdos, depoimentos e publicações navegáveis de forma nativa nos cinco idiomas.',
+        'Hoje a plataforma é o hub público da GIZ para o programa de bioeconomia, com conteúdos, depoimentos e publicações navegáveis de forma nativa nos quatro idiomas.',
       ],
     },
   },
@@ -250,7 +250,7 @@ export const projects: Project[] = [
     slug: 'abrace',
     coverImage: 'covers/abrace.webp',
     cat: 'BRL-005',
-    year: '2025',
+    year: '2024',
     kind: { en: 'Website & donations', pt: 'Site e doações' },
     cover: 'abrace',
     label: '#feb837',

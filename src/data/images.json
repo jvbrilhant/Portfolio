@@ -335,21 +335,12 @@
   ],
   "discovery": [
    {
-    "src": "work/bioeconomia-brasil/03.webp",
-    "w": 1320,
-    "h": 2868,
-    "alt": {
-     "en": "Mobile carousel in French on the principle of dignity with the standing forest",
-     "pt": "Carrossel no mobile em francês sobre o princípio de dignidade com a floresta em pé"
-    }
-   },
-   {
     "src": "work/bioeconomia-brasil/04.webp",
     "w": 1320,
     "h": 2868,
     "alt": {
-     "en": "The same mobile carousel in Arabic, with the arrows and text mirrored",
-     "pt": "O mesmo carrossel no mobile em árabe, com as setas e o texto espelhados"
+     "en": "Mobile carousel in Arabic on the principle of dignity with the standing forest, with the arrows and text mirrored",
+     "pt": "Carrossel no mobile em árabe sobre o princípio de dignidade com a floresta em pé, com as setas e o texto espelhados"
     }
    }
   ],
