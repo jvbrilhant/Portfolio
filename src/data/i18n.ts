@@ -33,11 +33,11 @@ export const ui = {
       intro: 'Numbers measured after launch, from the projects on this site.',
       stats: [
         { value: '10', unit: 'years', text: 'Making complex ideas feel simple, first in advertising, then fully in product design.' },
-        { project: 'design-system', value: '−60%', unit: '', text: 'Wireframe production time at GIM after I built their design system. Seven days down to three.' },
-        { project: 'abrace', value: '+47%', unit: '', text: 'Monthly active users for Abrace in the first 3 months after launch (Google Analytics), migrated with zero downtime.' },
-        { project: 'bioeconomy-challenge', value: '2', unit: 'weeks', text: 'From contract to live site for the Bioeconomy Challenge, launched at COP30.' },
+        { value: '−60%', unit: '', text: 'Wireframe production time at GIM after I built their design system. Seven days down to three.' },
+        { value: '+47%', unit: '', text: 'Monthly active users for Abrace in the first 3 months after launch (Google Analytics), migrated with zero downtime.' },
+        { value: '2', unit: 'weeks', text: 'From contract to live site for the Bioeconomy Challenge, launched at COP30.' },
         { value: '100,000+', unit: '', text: 'Users in 6 months on the new Brasscom website (Google Analytics), after migrating 190 pages, 50+ of them rebuilt.' },
-        { project: 'bioeconomia-brasil', value: '5', unit: 'languages', text: 'On Bioeconomia Brasil, Arabic right-to-left included, all designed as first-class.' },
+        { value: '5', unit: 'languages', text: 'On Bioeconomia Brasil, Arabic right-to-left included, all designed as first-class.' },
       ],
     },
     about: {
@@ -126,11 +126,11 @@ export const ui = {
       intro: 'Números medidos depois do lançamento, dos projetos deste site.',
       stats: [
         { value: '10', unit: 'anos', text: 'Tornando simples ideias complexas, primeiro na publicidade e depois só em product design.' },
-        { project: 'design-system', value: '−60%', unit: '', text: 'No tempo de produção de wireframes da GIM depois que criei o design system. De sete dias para três.' },
-        { project: 'abrace', value: '+47%', unit: '', text: 'Em usuários ativos mensais da Abrace nos 3 primeiros meses depois do lançamento (Google Analytics), com migração sem nenhum minuto fora do ar.' },
-        { project: 'bioeconomy-challenge', value: '2', unit: 'semanas', text: 'Do contrato ao site no ar para o Bioeconomy Challenge, lançado na COP30.' },
+        { value: '−60%', unit: '', text: 'No tempo de produção de wireframes da GIM depois que criei o design system. De sete dias para três.' },
+        { value: '+47%', unit: '', text: 'Em usuários ativos mensais da Abrace nos 3 primeiros meses depois do lançamento (Google Analytics), com migração sem nenhum minuto fora do ar.' },
+        { value: '2', unit: 'semanas', text: 'Do contrato ao site no ar para o Bioeconomy Challenge, lançado na COP30.' },
         { value: '100.000+', unit: '', text: 'Usuários em 6 meses no novo site da Brasscom (Google Analytics), após migrar 190 páginas, mais de 50 delas reconstruídas.' },
-        { project: 'bioeconomia-brasil', value: '5', unit: 'idiomas', text: 'No Bioeconomia Brasil, incluindo o árabe da direita para a esquerda, todos tratados como principais.' },
+        { value: '5', unit: 'idiomas', text: 'No Bioeconomia Brasil, incluindo o árabe da direita para a esquerda, todos tratados como principais.' },
       ],
     },
     about: {

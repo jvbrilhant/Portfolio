@@ -121,26 +121,15 @@ const name = 'Brilhante';
         <p class="section-intro">{s.shipped.intro}</p>
       </div>
       <ol class="notes">
-        {s.shipped.stats.map((st) => {
-          // Results that came from a record on the shelf link to it.
-          const slug = (st as { project?: string }).project;
-          const rec = slug ? projects.find((p) => p.slug === slug) : undefined;
-          return (
-            <li class="note reveal">
-              <p class="note-v">
-                {st.value}
-                {st.unit && <small>{st.unit}</small>}
-              </p>
-              <p class="note-t">{st.text}</p>
-              {rec && (
-                <a class="note-rec" href={projectPath(lang, rec.slug)} style={`--c:${rec.label}`}>
-                  <span class="note-disc" aria-hidden="true"></span>
-                  <span>{rec.cat} · {rec[lang].title}</span>
-                </a>
-              )}
-            </li>
-          );
-        })}
+        {s.shipped.stats.map((st) => (
+          <li class="note reveal">
+            <p class="note-v">
+              {st.value}
+              {st.unit && <small>{st.unit}</small>}
+            </p>
+            <p class="note-t">{st.text}</p>
+          </li>
+        ))}
       </ol>
     </div>
   </section>
