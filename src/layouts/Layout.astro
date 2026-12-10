@@ -18,9 +18,11 @@ interface Props {
   footer?: boolean;
   /** Error pages: keep them out of search results and give them no canonical URL. */
   noindex?: boolean;
+  /** Colour of the record on this page (its label). Tints the light behind the whole page. */
+  record?: string;
 }
 
-const { lang, title, description, altPath, image, footer = true, noindex = false } = Astro.props;
+const { lang, title, description, altPath, image, footer = true, noindex = false, record } = Astro.props;
 const s = t(lang);
 const pageTitle = title ? `${title} | Brilhante` : s.metaTitle;
 const desc = description ?? s.metaDescription;
@@ -32,7 +34,7 @@ const altHref = new URL(altPath, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang={lang === 'pt' ? 'pt-BR' : 'en'}>
+<html lang={lang === 'pt' ? 'pt-BR' : 'en'} style={record ? `--record:${record}` : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -71,10 +73,7 @@ const altHref = new URL(altPath, Astro.site).href;
     </div>
 
     <div class="atmosphere" aria-hidden="true" transition:persist>
-      <span class="blob b1"></span>
-      <span class="blob b2"></span>
-      <span class="blob b3"></span>
-      <span class="blob b4"></span>
+      <span class="record-light"></span>
     </div>
 
     <header class="site-header">

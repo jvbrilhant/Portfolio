@@ -2,8 +2,8 @@
 
 Revisão de 10/12/2026, seguindo o fluxo do guia "9 Claude skills for websites"
 (Joanna Stoffregen): plano antes do código, implementação com as skills de
-animação, revisão com Impeccable no fim. **Nada aqui foi aplicado ainda.** Este
-documento espera o OK do João.
+animação, revisão com Impeccable no fim. **Aprovado pelo João e implementado em
+10/12/2026** (itens 1 a 4, na mesma branch).
 
 Visto em `npm run build` + `astro preview`, a 1440×900 e a 390×844.
 
