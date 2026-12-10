@@ -927,39 +927,11 @@ h3,
   color: var(--muted);
   max-width: 52ch;
 }
-.note-rec {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  justify-self: start;
-  min-height: 44px;
-  font-size: 14px;
-  color: var(--muted);
-  text-decoration: none;
-  transition: color 0.2s var(--ease);
-}
-.note-disc {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  /* a tiny record: its label colour in the centre, black vinyl around it */
-  background: radial-gradient(circle, #0b0a10 0 1.5px, var(--c) 2px 4.5px, #1a1722 5px);
-  box-shadow: 0 0 0 1px rgba(241, 237, 247, 0.14);
-}
-@media (hover: hover) {
-  .note-rec:hover {
-    color: var(--ink);
-  }
-}
-.note-rec:focus-visible {
-  color: var(--ink);
-}
 @media (min-width: 900px) {
-  /* One set of columns for every row, so the figures, texts and records line up. */
+  /* One set of columns for every row, so the figures and texts line up. */
   .notes {
     display: grid;
-    grid-template-columns: minmax(max-content, 3fr) minmax(0, 5fr) minmax(200px, 3fr);
+    grid-template-columns: minmax(max-content, 4fr) minmax(0, 7fr);
     column-gap: 40px;
   }
   .note {
@@ -971,13 +943,6 @@ h3,
   }
   .note-v {
     font-size: clamp(44px, 4.4vw, 64px);
-  }
-  .note-rec {
-    align-items: flex-start;
-    min-height: 0;
-  }
-  .note-disc {
-    margin-top: 2px;
   }
 }
 
