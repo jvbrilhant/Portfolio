@@ -4,7 +4,7 @@
   --bg-2: #13111b;
   --ink: #f1edf7;
   --muted: #a49db4;
-  --dim: #938ca8; /* ≥5.4:1 on the darkest and the purple-stained areas */
+  --dim: #938ca8; /* ≥5.4:1 on the darkest areas, ≥4.5:1 under the brightest record light */
   --line: rgba(241, 237, 247, 0.1);
   --accent: #c3a4ff;
   --wrap: 1280px;
@@ -129,8 +129,11 @@ h3,
   padding: 0 var(--gutter);
 }
 
-/* ---------- Atmosphere: soft dark-purple stains ---------- */
+/* ---------- Atmosphere: the light of the record that is playing ---------- */
 
+/* One soft light behind every page, in the colour of the record's label (--record on <html>).
+   On the home page the record shelf changes it as you flip through; on a project page it is
+   that project's record. Static: only the colour moves, and only when the record changes. */
 .atmosphere {
   position: fixed;
   inset: 0;
@@ -138,59 +141,19 @@ h3,
   overflow: hidden;
   pointer-events: none;
 }
-.blob {
+.record-light {
   position: absolute;
-  border-radius: 50%;
-  opacity: 0.55;
-  will-change: transform;
+  inset: 0;
+  color: var(--record, var(--accent));
+  background:
+    radial-gradient(70% 55% at 15% -10%, currentColor, transparent 70%),
+    radial-gradient(55% 50% at 105% 75%, currentColor, transparent 70%);
+  opacity: 0.13;
+  transition: color 1.2s var(--ease);
 }
-.b1 {
-  width: 52vmax;
-  height: 52vmax;
-  left: -18vmax;
-  top: -16vmax;
-  background: radial-gradient(circle, #3c1a6b 0%, transparent 65%);
-  animation: drift1 38s var(--ease) infinite alternate;
-}
-.b2 {
-  width: 46vmax;
-  height: 46vmax;
-  right: -16vmax;
-  top: 28vh;
-  background: radial-gradient(circle, #2b1257 0%, transparent 65%);
-  animation: drift2 44s var(--ease) infinite alternate;
-}
-.b3 {
-  width: 38vmax;
-  height: 38vmax;
-  left: 18vw;
-  bottom: -22vmax;
-  background: radial-gradient(circle, #4a1c63 0%, transparent 65%);
-  opacity: 0.4;
-  animation: drift3 50s var(--ease) infinite alternate;
-}
-.b4 {
-  width: 22vmax;
-  height: 22vmax;
-  left: 55vw;
-  top: -6vmax;
-  background: radial-gradient(circle, #241046 0%, transparent 70%);
-  opacity: 0.5;
-  animation: drift2 60s var(--ease) infinite alternate-reverse;
-}
-@keyframes drift1 {
-  to {
-    transform: translate(10vw, 14vh) scale(1.1);
-  }
-}
-@keyframes drift2 {
-  to {
-    transform: translate(-12vw, -10vh) scale(0.92);
-  }
-}
-@keyframes drift3 {
-  to {
-    transform: translate(14vw, -12vh) scale(1.08);
+@media (prefers-reduced-motion: reduce) {
+  .record-light {
+    transition: none;
   }
 }
 
@@ -314,7 +277,7 @@ h3,
   background: currentColor;
 }
 .section-title {
-  margin-top: 16px;
+  margin-top: 0;
   font-size: clamp(38px, 6.4vw, 84px);
   font-stretch: 112%;
   font-weight: 750;
@@ -621,7 +584,7 @@ h3,
   gap: 12px 40px;
 }
 .crate-head .section-title {
-  margin-top: 12px;
+  margin-top: 0;
   font-size: clamp(38px, 5.4vw, 76px);
 }
 .crate-intro {
@@ -917,7 +880,7 @@ h3,
     padding-bottom: 16px;
   }
   .crate-head .section-title {
-    margin-top: 4px;
+    margin-top: 0;
     font-size: 32px;
   }
   .crate-hint {
@@ -928,134 +891,93 @@ h3,
   }
 }
 
-/* ---------- Shipped ---------- */
+/* ---------- Shipped: liner notes, one result per line ---------- */
 
-.stats {
-  margin-top: clamp(40px, 6vw, 72px);
-  display: grid;
-  grid-template-columns: 1fr;
+.notes {
+  list-style: none;
+  padding: 0;
+  margin: clamp(40px, 6vw, 72px) 0 0;
   border-top: 1px solid var(--line);
 }
-.stat {
-  padding: 28px 0 32px;
-  border-bottom: 1px solid var(--line);
+.note {
   display: grid;
-  grid-template-columns: 40px 1fr;
-  gap: 4px 16px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 24px 0 28px;
+  border-bottom: 1px solid var(--line);
 }
-.stat .n {
-  grid-row: span 2;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--dim);
-  padding-top: 16px;
-  font-variant-numeric: tabular-nums;
-}
-.stat .v {
-  font-size: clamp(44px, 5vw, 68px);
+.note-v {
+  font-size: min(56px, 13vw);
   font-weight: 800;
   font-stretch: 118%;
   letter-spacing: -0.04em;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-.stat .v small {
-  font-size: 0.3em;
+.note-v small {
+  font-size: 0.32em;
   font-weight: 600;
   font-stretch: 100%;
   letter-spacing: 0;
   margin-left: 8px;
   color: var(--muted);
 }
-.stat p {
-  margin-top: 12px;
+.note-t {
   color: var(--muted);
-  max-width: 380px;
-  font-size: 15px;
+  max-width: 52ch;
 }
-@media (min-width: 760px) {
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-    column-gap: 48px;
+.note-rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+.note-disc {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  /* a tiny record: its label colour in the centre, black vinyl around it */
+  background: radial-gradient(circle, #0b0a10 0 1.5px, var(--c) 2px 4.5px, #1a1722 5px);
+  box-shadow: 0 0 0 1px rgba(241, 237, 247, 0.14);
+}
+@media (hover: hover) {
+  .note-rec:hover {
+    color: var(--ink);
   }
 }
-.stat-icon {
-  display: none;
+.note-rec:focus-visible {
+  color: var(--ink);
 }
-
-/* Phones: each result is a card; cards stick and stack as you scroll. */
-@media (max-width: 759px) {
-  .stats {
-    display: block;
-    margin-top: 32px;
-    border-top: 0;
-  }
-  .stat {
-    position: sticky;
-    top: calc(92px + var(--i, 0) * 12px);
+@media (min-width: 900px) {
+  /* One set of columns for every row, so the figures, texts and records line up. */
+  .notes {
     display: grid;
-    grid-template-columns: auto 1fr;
-    grid-template-areas:
-      'icon n'
-      'v v'
-      'p p';
-    align-items: start;
-    gap: 0;
-    min-height: 232px;
-    margin-bottom: 16px;
-    padding: 20px 24px 24px;
-    border: 1px solid rgba(241, 237, 247, 0.1);
-    border-radius: 24px;
-    background:
-      radial-gradient(120% 80% at 100% 0%, rgba(195, 164, 255, 0.1), transparent 60%),
-      linear-gradient(165deg, #1b1726, #110f18);
-    box-shadow: 0 -14px 30px -12px rgba(0, 0, 0, 0.7);
-    transform-origin: 50% 0;
-    scale: var(--s, 1);
+    grid-template-columns: minmax(max-content, 3fr) minmax(0, 5fr) minmax(200px, 3fr);
+    column-gap: 40px;
   }
-  .stat::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: #07060a;
-    opacity: var(--cover, 0);
-    pointer-events: none;
+  .note {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    column-gap: 40px;
+    align-items: baseline;
+    padding: 32px 0;
   }
-  .stat:last-child {
-    margin-bottom: 0;
+  .note-v {
+    font-size: clamp(44px, 4.4vw, 64px);
   }
-  .stat-icon {
-    grid-area: icon;
-    display: block;
-    color: var(--accent);
-    line-height: 0;
+  .note-rec {
+    align-items: flex-start;
+    min-height: 0;
   }
-  .stat-icon svg {
-    width: 28px;
-    height: 28px;
-  }
-  .stat .n {
-    grid-area: n;
-    grid-row: auto;
-    justify-self: end;
-    padding-top: 4px;
-  }
-  .stat .v {
-    grid-area: v;
-    margin-top: 24px;
-    /* scales down on narrow phones so long figures like 100,000+ stay inside the card */
-    font-size: min(58px, 14.5vw);
-  }
-  .stat p {
-    grid-area: p;
-    margin-top: 12px;
-    font-size: 16px;
-    line-height: 1.5;
-  }
-}
-@media (min-width: 1100px) {
-  .stats {
-    grid-template-columns: repeat(3, 1fr);
+  .note-disc {
+    margin-top: 2px;
   }
 }
 
@@ -1118,16 +1040,11 @@ h3,
 }
 .track {
   display: grid;
-  grid-template-columns: 32px 1fr auto;
+  grid-template-columns: 1fr auto;
   gap: 12px;
   align-items: baseline;
   padding: 16px 0;
   border-bottom: 1px solid var(--line);
-}
-.track .no {
-  font-size: 12px;
-  color: var(--dim);
-  font-variant-numeric: tabular-nums;
 }
 .track .who {
   font-weight: 600;
@@ -1162,12 +1079,10 @@ h3,
   list-style: none;
   padding: 0;
   margin: clamp(40px, 6vw, 72px) 0 0;
-  counter-reset: s;
 }
 .service {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  column-gap: 0;
+  grid-template-columns: minmax(0, 1fr);
   row-gap: 12px;
   align-items: center;
   padding: 28px 0;
@@ -1175,13 +1090,6 @@ h3,
 }
 .service:last-child {
   border-bottom: 1px solid var(--line);
-}
-.service-no {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--dim);
-  letter-spacing: 0.08em;
-  font-variant-numeric: tabular-nums;
 }
 .service h3 {
   font-size: clamp(22px, 2.6vw, 34px);
@@ -1191,20 +1099,13 @@ h3,
   line-height: 1.1;
 }
 .service p {
-  grid-column: 2;
   color: var(--muted);
   max-width: 460px;
 }
 @media (min-width: 900px) {
   .service {
-    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 40px;
-  }
-  .service-no {
-    grid-column: 1;
-  }
-  .service p {
-    grid-column: 3;
   }
 }
 
@@ -1229,9 +1130,6 @@ h3,
   border-radius: clamp(20px, 3vw, 36px) clamp(20px, 3vw, 36px) 0 0;
   overflow: hidden;
   scroll-margin-top: 72px;
-}
-.contact .label {
-  color: #6a3fc4;
 }
 .marquee {
   padding: clamp(48px, 7vw, 96px) 0 clamp(32px, 5vw, 64px);

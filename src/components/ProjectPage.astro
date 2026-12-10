@@ -42,6 +42,7 @@ const rows = <T,>(list: T[]): T[][] => {
   description={c.subtitle}
   altPath={projectPath(other, project.slug)}
   image={`og/${project.slug}.jpg`}
+  record={project.label}
 >
   {decor.progress && (
     <div class="player" role="progressbar" aria-label={s.project.reading} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-player>
