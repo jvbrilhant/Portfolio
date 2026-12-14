@@ -72,6 +72,8 @@ const altHref = new URL(altPath, Astro.site).href;
       <svg class="cursor-icon cursor-zoom" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
     </div>
 
+    <canvas class="trail" aria-hidden="true" transition:persist></canvas>
+
     <div class="atmosphere" aria-hidden="true" transition:persist>
       <span class="record-light"></span>
     </div>
@@ -184,6 +186,101 @@ const altHref = new URL(altPath, Astro.site).href;
         window.addEventListener('pointerup', () => getCursor()?.classList.remove('is-down'));
       }
 
+
+      // Needle trail: a groove that follows the mouse. Colour comes from the surface under the
+      // pointer ([data-trail]): the playing record's label on dark areas, or a tone that
+      // cream on the purple panels, purple on the cream and lilac ones; it inverts against the type in the hero. Off over the
+      // shelf and the tracklist, on touch screens and with reduced motion.
+      const trailCanvas = document.querySelector<HTMLCanvasElement>('.trail');
+      if (trailCanvas && !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const root = document.documentElement;
+        root.classList.add('trail-on');
+        const ctx = trailCanvas.getContext('2d')!;
+        type Pt = { x: number; y: number; t: number; w: number; c: string };
+        let pts: Pt[] = [];
+        let dpr = 1;
+        let raf = 0;
+        let lastT = 0;
+        const LIFE = 650;
+        const size = () => {
+          dpr = Math.min(2, window.devicePixelRatio || 1);
+          trailCanvas.width = Math.round(window.innerWidth * dpr);
+          trailCanvas.height = Math.round(window.innerHeight * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+        };
+        size();
+        window.addEventListener('resize', size);
+        const hex = (h: string) => {
+          const m = /^#?([0-9a-f]{6})$/i.exec(h.trim());
+          return m ? '#' + m[1] : '#c3a4ff';
+        };
+        const colourFor = (el: Element | null) => {
+          const mode = el?.closest?.('[data-trail]')?.getAttribute('data-trail');
+          if (mode === 'rec') return hex(root.style.getPropertyValue('--record') || '#c3a4ff');
+          if (mode === 'purple') return '#2a0b4e';
+          if (mode === 'cream') return '#efe7d8';
+          return '';
+        };
+        const draw = (now: number) => {
+          raf = 0;
+          pts = pts.filter((p) => now - p.t < LIFE);
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          for (let i = 1; i < pts.length; i++) {
+            const a = pts[i - 1];
+            const b = pts[i];
+            if (a.c !== b.c) continue;
+            const life = 1 - (now - b.t) / LIFE;
+            ctx.strokeStyle = b.c;
+            ctx.lineWidth = Math.max(0.5, b.w * Math.pow(life, 0.8));
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+          if (pts.length) raf = requestAnimationFrame(draw);
+        };
+        window.addEventListener(
+          'pointermove',
+          (e) => {
+            if (e.pointerType && e.pointerType !== 'mouse') return;
+            const under = document.elementFromPoint(e.clientX, e.clientY);
+            const c = colourFor(under);
+            // Over the dark hero the trail inverts against the big type; on the panels it is plain.
+            trailCanvas.style.mixBlendMode = under?.closest?.('[data-trail="rec"]') ? 'difference' : 'normal';
+            const now = performance.now();
+            if (!c) {
+              pts = [];
+              return;
+            }
+            const prev = pts[pts.length - 1];
+            let w = 5;
+            if (prev) {
+              const dx = e.clientX - prev.x;
+              const dy = e.clientY - prev.y;
+              const d = Math.hypot(dx, dy);
+              if (d < 2) return;
+              const speed = d / Math.max(1, now - lastT); // px per ms
+              // slow = thick (the needle sits in the groove), fast = thin
+              w = 4 + 26 * Math.max(0, 1 - speed / 1.4);
+              w = prev.w + (w - prev.w) * 0.35;
+            }
+            lastT = now;
+            pts.push({ x: e.clientX, y: e.clientY, t: now, w, c });
+            if (pts.length > 90) pts.shift();
+            if (!raf) raf = requestAnimationFrame(draw);
+          },
+          { passive: true },
+        );
+        const clear = () => {
+          pts = [];
+        };
+        root.addEventListener('mouseleave', clear);
+        window.addEventListener('blur', clear);
+        document.addEventListener('astro:before-swap', clear);
+      }
+
       function scrollToHash(hash: string, immediate = false) {
         const el = hash && hash.length > 1 ? document.querySelector<HTMLElement>(hash) : null;
         if (!el || el.hasAttribute('data-restore')) return;
@@ -199,7 +296,7 @@ const altHref = new URL(altPath, Astro.site).href;
           (entries) => entries.forEach((en) => en.target.toggleAttribute('data-on', en.isIntersecting)),
           { rootMargin: '80px 0px' },
         );
-        document.querySelectorAll('.eq, .marquee').forEach((el) => loopIO!.observe(el));
+        document.querySelectorAll('.eq, .marquee, .strip').forEach((el) => loopIO!.observe(el));
       }
 
       function init() {

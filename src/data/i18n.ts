@@ -27,6 +27,13 @@ export const ui = {
       next: 'Next record',
       select: 'Select record',
     },
+    strip: ['Product design', 'Design systems', 'UX research', 'Accessibility', 'Prototyping'],
+    tracks: {
+      title: 'Tracklist',
+      side: 'Side A',
+      index: 'Tracks',
+      names: ['Discography', 'Tracklist', 'Results', 'About', 'Services', 'Contact'],
+    },
     shipped: {
       label: 'Liner notes',
       title: 'Results',
@@ -119,6 +126,13 @@ export const ui = {
       prev: 'Disco anterior',
       next: 'Próximo disco',
       select: 'Selecionar disco',
+    },
+    strip: ['Product design', 'Design systems', 'Pesquisa UX', 'Acessibilidade', 'Prototipação'],
+    tracks: {
+      title: 'Lista de faixas',
+      side: 'Lado A',
+      index: 'Faixas',
+      names: ['Discografia', 'Faixas', 'Resultados', 'Sobre', 'Serviços', 'Contato'],
     },
     shipped: {
       label: 'Encarte',

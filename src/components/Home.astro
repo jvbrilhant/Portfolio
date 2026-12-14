@@ -19,7 +19,7 @@ const name = 'Brilhante';
 
 <Layout lang={lang} altPath={homePath(other)} footer={false} record={projects[0].label}>
   <Intro lang={lang} />
-  <section class="hero" id="top">
+  <section class="hero" id="top" data-trail="rec">
     <div class="wrap hero-grid">
       <div class="hero-id reveal">
         <img class="avatar" src={url('me/avatar.webp')} width="400" height="400" alt={s.hero.avatarAlt} />
@@ -51,7 +51,22 @@ const name = 'Brilhante';
     </div>
   </section>
 
-  <section class="crate-section" id="work" data-crate style={`--n:${projects.length}`}>
+
+  <div class="strip" data-trail="rec" aria-hidden="true">
+    {[0, 1].map((row) => (
+      <div class:list={['strip-row', { rev: row === 1 }]}>
+        <div class="strip-track">
+          {[0, 1].map(() => (
+            <span class="strip-group">
+              {[...s.strip, ...s.strip].map((w, i) => <span class:list={['strip-w', { out: (i + row) % 2 === 1 }]}>{w}<i></i></span>)}
+            </span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <section class="crate-section" id="work" data-trail="off" data-crate style={`--n:${projects.length}`}>
     {projects.map((_, i) => <span class="crate-snap" style={`--i:${i}`} aria-hidden="true" />)}
     <div class="crate-sticky">
       <div class="crate-glow" aria-hidden="true"></div>
@@ -114,7 +129,31 @@ const name = 'Brilhante';
     </div>
   </section>
 
-  <section class="section" id="shipped">
+
+  <span class="anchor" id="tracks"></span>
+  <section class="panel panel-dark discog" data-trail="off" data-stack>
+    <p class="panel-count" aria-hidden="true">{s.tracks.side} · 02 / 06</p>
+    <div class="wrap">
+      <h2 class="section-title reveal">{s.tracks.title}</h2>
+      <ol class="dl">
+        {projects.map((p) => (
+          <li class="dl-li">
+            <a class="dl-row" href={projectPath(lang, p.slug)} style={`--c:${p.label}`} data-cover={url(`covers/${p.slug}-480.webp`)}>
+              <span class="dl-cat">{p.cat}</span>
+              <span class="dl-title">{p[lang].title}</span>
+              <span class="dl-client">{p[lang].client}</span>
+              <span class="dl-year">{p.year}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <img class="dl-preview" alt="" width="240" height="240" aria-hidden="true" />
+  </section>
+
+  <span class="anchor" id="shipped"></span>
+  <section class="section panel panel-purple" data-trail="cream" data-stack>
+    <p class="panel-count" aria-hidden="true">{s.tracks.side} · 03 / 06</p>
     <div class="wrap">
       <div class="reveal">
         <h2 class="section-title">{s.shipped.title}</h2>
@@ -145,7 +184,9 @@ const name = 'Brilhante';
     </div>
   </section>
 
-  <section class="section" id="about">
+  <span class="anchor" id="about"></span>
+  <section class="section panel panel-cream" data-trail="purple" data-stack>
+    <p class="panel-count" aria-hidden="true">{s.tracks.side} · 04 / 06</p>
     <div class="wrap">
       <div class="about-grid">
         <figure class="about-photo reveal">
@@ -178,7 +219,9 @@ const name = 'Brilhante';
     </div>
   </section>
 
-  <section class="section" id="services">
+  <span class="anchor" id="services"></span>
+  <section class="section panel panel-purple" data-trail="cream" data-stack>
+    <p class="panel-count" aria-hidden="true">{s.tracks.side} · 05 / 06</p>
     <div class="wrap">
       <div class="reveal">
         <h2 class="section-title">{s.services.title}</h2>
@@ -194,7 +237,9 @@ const name = 'Brilhante';
     </div>
   </section>
 
-  <section class="contact" id="contact">
+  <span class="anchor" id="contact"></span>
+  <section class="contact panel" data-trail="purple" data-stack>
+    <p class="panel-count" aria-hidden="true">{s.tracks.side} · 06 / 06</p>
     <h2 class="sr-only">{s.contact.title}</h2>
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
@@ -247,6 +292,13 @@ const name = 'Brilhante';
       </div>
     </div>
   </section>
+  <nav class="side-index" aria-label={s.tracks.index} data-side-index>
+    {s.tracks.names.map((n, i) => (
+      <a href={['#work', '#tracks', '#shipped', '#about', '#services', '#contact'][i]} data-n={i + 1}>
+        <span>{String(i + 1).padStart(2, '0')}</span> {n}
+      </a>
+    ))}
+  </nav>
 </Layout>
 
 <script>
@@ -754,4 +806,89 @@ const name = 'Brilhante';
     }
   }
   document.addEventListener('astro:page-load', initCrate);
+
+  // Stacked sections: each panel sticks and the next one slides over it. A panel taller than
+  // the screen first scrolls to its end (negative top), so nothing is ever hidden.
+  function initStack() {
+    const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-stack]'));
+    if (!panels.length) return;
+    const ctrl = new AbortController();
+    const opt = { signal: ctrl.signal };
+    document.addEventListener('astro:before-swap', () => ctrl.abort(), { once: true });
+
+    const setTops = () => {
+      const vh = window.innerHeight;
+      panels.forEach((p) => p.style.setProperty('--stick', `${Math.min(0, vh - p.offsetHeight)}px`));
+    };
+    setTops();
+    const ro = new ResizeObserver(setTops);
+    panels.forEach((p) => ro.observe(p));
+    window.addEventListener('resize', setTops, opt);
+    ctrl.signal.addEventListener('abort', () => ro.disconnect());
+
+    // Side index: which "track" is on screen. Hidden until the shelf is behind us.
+    const nav = document.querySelector<HTMLElement>('[data-side-index]');
+    const marks = ['work', 'tracks', 'shipped', 'about', 'services', 'contact'].map((id) => document.getElementById(id));
+    if (nav) {
+      const links = Array.from(nav.querySelectorAll<HTMLElement>('a'));
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const line = window.innerHeight * 0.5;
+        let on = 0;
+        marks.forEach((m, i) => {
+          if (m && m.getBoundingClientRect().top <= line) on = i + 1;
+        });
+        // the shelf's own box ends where the tracklist begins
+        const shelf = marks[0];
+        const inShelf = shelf ? shelf.getBoundingClientRect().bottom > window.innerHeight * 0.5 : false;
+        nav.classList.toggle('on', on >= 2 && on < 6 && !inShelf);
+        links.forEach((a, i) => a.toggleAttribute('aria-current', i + 1 === on));
+        links.forEach((a, i) => a.classList.toggle('is-active', i + 1 === on));
+      };
+      const tick = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      };
+      window.addEventListener('scroll', tick, { passive: true, ...opt });
+      window.addEventListener('resize', tick, opt);
+      update();
+    }
+
+    // Tracklist: the cover follows the pointer (mouse only).
+    const list = document.querySelector<HTMLElement>('.dl');
+    const img = document.querySelector<HTMLImageElement>('.dl-preview');
+    if (list && img && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let x = 0, y = 0, tx = 0, ty = 0, raf = 0, shown = false;
+      const loop = () => {
+        const k = reduce ? 1 : 0.18;
+        x += (tx - x) * k;
+        y += (ty - y) * k;
+        img.style.transform = `translate3d(${x}px, ${y}px, 0) translate(0, -50%)`;
+        raf = shown && Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(loop) : 0;
+      };
+      const ensure = () => { if (!raf) raf = requestAnimationFrame(loop); };
+      list.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const row = (e.target as Element).closest<HTMLElement>('.dl-row');
+        if (!row) return;
+        const w = 240;
+        tx = row.getBoundingClientRect().right - w - 72;
+        ty = e.clientY;
+        if (!shown) { x = tx; y = ty; }
+        const src = row.dataset.cover ?? '';
+        if (img.getAttribute('src') !== src) img.src = src;
+        shown = true;
+        img.classList.add('on');
+        ensure();
+      }, opt);
+      list.addEventListener('pointerleave', () => { shown = false; img.classList.remove('on'); }, opt);
+      window.addEventListener('scroll', () => { shown = false; img.classList.remove('on'); }, { passive: true, ...opt });
+      img.addEventListener('error', () => img.classList.remove('on'), opt);
+    }
+  }
+  document.addEventListener('astro:page-load', initStack);
 </script>
