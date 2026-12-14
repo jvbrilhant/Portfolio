@@ -29,8 +29,6 @@ export const ui = {
     },
     strip: ['Product design', 'Design systems', 'UX research', 'Accessibility', 'Prototyping'],
     tracks: {
-      side: 'Side A',
-      index: 'Tracks',
       names: ['Discography', 'Results', 'About', 'Services', 'Contact'],
     },
     shipped: {
@@ -128,8 +126,6 @@ export const ui = {
     },
     strip: ['Product design', 'Design systems', 'Pesquisa UX', 'Acessibilidade', 'Prototipação'],
     tracks: {
-      side: 'Lado A',
-      index: 'Faixas',
       names: ['Discografia', 'Resultados', 'Sobre', 'Serviços', 'Contato'],
     },
     shipped: {

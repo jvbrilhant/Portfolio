@@ -958,9 +958,10 @@ h3,
     inset 0 1px 0 rgba(239, 231, 216, 0.1),
     0 28px 40px -28px rgba(0, 0, 0, 0.7);
   overflow: hidden;
+  container-type: inline-size;
 }
 /* The colour of the record it came from leaks in from the top edge when you hover it. */
-.stat[data-color]::after {
+.stat::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -971,14 +972,16 @@ h3,
   transition: opacity 0.5s var(--ease);
 }
 @media (hover: hover) {
-  .stat[data-color]:hover::after {
+  .stat:hover::after {
     opacity: 0.6;
   }
 }
 .stat .v {
   position: relative;
   margin: 0;
-  font-size: clamp(44px, 5vw, 68px);
+  /* sized from the cell, so the longest figure (100,000+) always fits inside the padding */
+  font-size: min(68px, 15.5cqi);
+  white-space: nowrap;
   font-weight: 300;
   font-stretch: 118%;
   letter-spacing: -0.04em;
@@ -2719,25 +2722,6 @@ html.intro-on .hero .reveal {
 .contact.panel .marquee {
   padding-top: clamp(104px, 10vw, 136px);
 }
-/* "Side A · 03 / 06": where this section sits on the record. */
-.panel-count {
-  position: absolute;
-  top: calc(clamp(112px, 12vw, 168px) - 34px);
-  right: var(--gutter);
-  margin: 0;
-  font-size: 12px;
-  font-weight: 600;
-  font-stretch: 80%;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-  color: var(--dim);
-  z-index: 2;
-}
-.contact .panel-count {
-  top: 76px;
-  color: var(--c-muted);
-}
 /* The headline goes from light to heavy as it arrives. */
 .panel .section-title {
   font-weight: 300;
@@ -2854,11 +2838,6 @@ html.trail-on .trail {
 @media (max-width: 700px) {
   .panel {
     padding-top: 128px;
-  }
-  .panel-count {
-    top: 94px;
-    left: var(--gutter);
-    right: auto;
   }
 }
 @media (prefers-reduced-motion: reduce) {
