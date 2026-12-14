@@ -69,7 +69,7 @@ const name = 'Brilhante';
   <section class="crate-section" id="work" data-trail="off" data-crate style={`--n:${projects.length}`}>
     {projects.map((_, i) => <span class="crate-snap" style={`--i:${i}`} aria-hidden="true" />)}
     <div class="crate-sticky">
-      <div class="crate-glow" aria-hidden="true"></div>
+      <div class="crate-glow" aria-hidden="true"><span class="glow is-on"></span><span class="glow"></span></div>
       <div class="wrap crate-head">
         <div>
           <h2 class="section-title">{s.work.label}</h2>
@@ -139,15 +139,20 @@ const name = 'Brilhante';
         <p class="section-intro">{s.shipped.intro}</p>
       </div>
       <div class="stats">
-        {s.shipped.stats.map((st) => (
-          <div class="stat reveal">
-            <p class="v">
-              {st.value}
-              {st.unit && <small>{st.unit}</small>}
-            </p>
-            <p class="t">{st.text}</p>
-          </div>
-        ))}
+        {s.shipped.stats.map((st, i) => {
+          // A result that came from a record on the shelf lights the page in that record's colour.
+          const slug = (st as { project?: string }).project;
+          const rec = slug ? projects.find((p) => p.slug === slug) : undefined;
+          return (
+            <div class="stat reveal" style={`--d:${i * 0.07}s`} data-color={rec?.label}>
+              <p class="v">
+                {st.value}
+                {st.unit && <small>{st.unit}</small>}
+              </p>
+              <p class="t">{st.text}</p>
+            </div>
+          );
+        })}
       </div>
     </div>
   </section>
@@ -195,8 +200,8 @@ const name = 'Brilhante';
         <h2 class="section-title">{s.services.title}</h2>
       </div>
       <ul class="services">
-        {s.services.items.map((it) => (
-          <li class="service reveal">
+        {s.services.items.map((it, i) => (
+          <li class="service reveal" style={`--d:${i * 0.06}s`}>
             <h3>{it.title}</h3>
             <p>{it.text}</p>
           </li>
@@ -298,7 +303,8 @@ const name = 'Brilhante';
     const infos = Array.from(sec.querySelectorAll<HTMLElement>('.crate-info-item'));
     const index = Array.from(sec.querySelectorAll<HTMLButtonElement>('[data-go]'));
     const count = sec.querySelector<HTMLElement>('[data-count]');
-    const glow = sec.querySelector<HTMLElement>('.crate-glow');
+    const glows = Array.from(sec.querySelectorAll<HTMLElement>('.crate-glow .glow'));
+    let glowOn = 0;
     const n = items.length;
     const lenis = (window as unknown as { __lenis?: LenisLike | null }).__lenis;
     const pad = (v: number) => String(v).padStart(2, '0');
@@ -353,7 +359,18 @@ const name = 'Brilhante';
       });
       index.forEach((b, i) => b.toggleAttribute('aria-current', i === a));
       if (count) count.textContent = `${pad(a + 1)} / ${pad(n)}`;
-      if (glow) glow.style.color = items[a].dataset.color ?? '';
+      // Two light layers cross-fade, so the colour never passes through a muddy middle tone.
+      const col = items[a].dataset.color;
+      if (glows.length === 2 && col) {
+        if (!glows[0].style.getPropertyValue('--g')) {
+          glows[0].style.setProperty('--g', col);
+        } else {
+          glowOn = 1 - glowOn;
+          glows[glowOn].style.setProperty('--g', col);
+          glows[glowOn].classList.add('is-on');
+          glows[1 - glowOn].classList.remove('is-on');
+        }
+      }
       // The light behind the whole page follows the record on the platter.
       if (items[a].dataset.color) document.documentElement.style.setProperty('--record', items[a].dataset.color);
     };
@@ -817,5 +834,21 @@ const name = 'Brilhante';
       update();
     }
   }
+  // A result that came from a record lights the whole page in that record's colour while hovered.
+  function initResultLight() {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const root = document.documentElement;
+    let before = '';
+    document.querySelectorAll<HTMLElement>('.stat[data-color]').forEach((el) => {
+      el.addEventListener('pointerenter', () => {
+        before = root.style.getPropertyValue('--record');
+        root.style.setProperty('--record', el.dataset.color ?? before);
+      });
+      el.addEventListener('pointerleave', () => {
+        if (before) root.style.setProperty('--record', before);
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', initResultLight);
   document.addEventListener('astro:page-load', initStack);
 </script>
