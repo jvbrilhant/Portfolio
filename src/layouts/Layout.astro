@@ -86,7 +86,7 @@ const altHref = new URL(altPath, Astro.site).href;
         </a>
         <nav class="nav" aria-label="Main">
           {s.tracks.names.map((n, i) => (
-            <a href={`${home}${['#work', '#tracks', '#shipped', '#about', '#services', '#contact'][i]}`} data-n={i + 1}>
+            <a href={`${home}${['#work', '#shipped', '#about', '#services', '#contact'][i]}`} data-n={i + 1}>
               <span>{String(i + 1).padStart(2, '0')}</span> {n}
             </a>
           ))}

@@ -130,29 +130,9 @@ const name = 'Brilhante';
   </section>
 
 
-  <span class="anchor" id="tracks"></span>
-  <section class="panel panel-dark discog" data-trail="off" data-stack>
-    <p class="panel-count" aria-hidden="true">{s.tracks.side} · 02 / 06</p>
-    <div class="wrap">
-      <h2 class="section-title reveal">{s.tracks.title}</h2>
-      <ol class="dl">
-        {projects.map((p) => (
-          <li class="dl-li">
-            <a class="dl-row" href={projectPath(lang, p.slug)} style={`--c:${p.label}`} data-cover={url(`covers/${p.slug}-480.webp`)}>
-              <span class="dl-cat">{p.cat}</span>
-              <span class="dl-title">{p[lang].title}</span>
-              <span class="dl-client">{p[lang].client}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </div>
-    <img class="dl-preview" alt="" width="240" height="240" aria-hidden="true" />
-  </section>
-
   <span class="anchor" id="shipped"></span>
   <section class="section panel panel-purple" data-trail="cream" data-stack>
-    <p class="panel-count" aria-hidden="true">{s.tracks.side} · 03 / 06</p>
+    <p class="panel-count" aria-hidden="true">{s.tracks.side} · 02 / 05</p>
     <div class="wrap">
       <div class="reveal">
         <h2 class="section-title">{s.shipped.title}</h2>
@@ -174,7 +154,7 @@ const name = 'Brilhante';
 
   <span class="anchor" id="about"></span>
   <section class="section panel panel-cream" data-trail="purple" data-stack>
-    <p class="panel-count" aria-hidden="true">{s.tracks.side} · 04 / 06</p>
+    <p class="panel-count" aria-hidden="true">{s.tracks.side} · 03 / 05</p>
     <div class="wrap">
       <div class="about-grid">
         <figure class="about-photo reveal">
@@ -209,7 +189,7 @@ const name = 'Brilhante';
 
   <span class="anchor" id="services"></span>
   <section class="section panel panel-purple" data-trail="cream" data-stack>
-    <p class="panel-count" aria-hidden="true">{s.tracks.side} · 05 / 06</p>
+    <p class="panel-count" aria-hidden="true">{s.tracks.side} · 04 / 05</p>
     <div class="wrap">
       <div class="reveal">
         <h2 class="section-title">{s.services.title}</h2>
@@ -227,7 +207,7 @@ const name = 'Brilhante';
 
   <span class="anchor" id="contact"></span>
   <section class="contact panel" data-trail="purple" data-stack>
-    <p class="panel-count" aria-hidden="true">{s.tracks.side} · 06 / 06</p>
+    <p class="panel-count" aria-hidden="true">{s.tracks.side} · 05 / 05</p>
     <h2 class="sr-only">{s.contact.title}</h2>
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
@@ -809,7 +789,7 @@ const name = 'Brilhante';
 
     // Side index: which "track" is on screen. Hidden until the shelf is behind us.
     const nav = document.querySelector<HTMLElement>('.site-header .nav');
-    const marks = ['work', 'tracks', 'shipped', 'about', 'services', 'contact'].map((id) => document.getElementById(id));
+    const marks = ['work', 'shipped', 'about', 'services', 'contact'].map((id) => document.getElementById(id));
     if (nav) {
       const links = Array.from(nav.querySelectorAll<HTMLElement>('a'));
       let ticking = false;
@@ -835,39 +815,6 @@ const name = 'Brilhante';
       window.addEventListener('scroll', tick, { passive: true, ...opt });
       window.addEventListener('resize', tick, opt);
       update();
-    }
-
-    // Tracklist: the cover follows the pointer (mouse only).
-    const list = document.querySelector<HTMLElement>('.dl');
-    const img = document.querySelector<HTMLImageElement>('.dl-preview');
-    if (list && img && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let x = 0, y = 0, tx = 0, ty = 0, raf = 0, shown = false;
-      const loop = () => {
-        const k = reduce ? 1 : 0.18;
-        x += (tx - x) * k;
-        y += (ty - y) * k;
-        img.style.transform = `translate3d(${x}px, ${y}px, 0) translate(0, -50%)`;
-        raf = shown && Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(loop) : 0;
-      };
-      const ensure = () => { if (!raf) raf = requestAnimationFrame(loop); };
-      list.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        const row = (e.target as Element).closest<HTMLElement>('.dl-row');
-        if (!row) return;
-        const w = 240;
-        tx = row.getBoundingClientRect().right - w - 72;
-        ty = e.clientY;
-        if (!shown) { x = tx; y = ty; }
-        const src = row.dataset.cover ?? '';
-        if (img.getAttribute('src') !== src) img.src = src;
-        shown = true;
-        img.classList.add('on');
-        ensure();
-      }, opt);
-      list.addEventListener('pointerleave', () => { shown = false; img.classList.remove('on'); }, opt);
-      window.addEventListener('scroll', () => { shown = false; img.classList.remove('on'); }, { passive: true, ...opt });
-      img.addEventListener('error', () => img.classList.remove('on'), opt);
     }
   }
   document.addEventListener('astro:page-load', initStack);

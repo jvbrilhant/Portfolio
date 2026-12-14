@@ -29,10 +29,9 @@ export const ui = {
     },
     strip: ['Product design', 'Design systems', 'UX research', 'Accessibility', 'Prototyping'],
     tracks: {
-      title: 'Tracklist',
       side: 'Side A',
       index: 'Tracks',
-      names: ['Discography', 'Tracklist', 'Results', 'About', 'Services', 'Contact'],
+      names: ['Discography', 'Results', 'About', 'Services', 'Contact'],
     },
     shipped: {
       label: 'Liner notes',
@@ -129,10 +128,9 @@ export const ui = {
     },
     strip: ['Product design', 'Design systems', 'Pesquisa UX', 'Acessibilidade', 'Prototipação'],
     tracks: {
-      title: 'Lista de faixas',
       side: 'Lado A',
       index: 'Faixas',
-      names: ['Discografia', 'Faixas', 'Resultados', 'Sobre', 'Serviços', 'Contato'],
+      names: ['Discografia', 'Resultados', 'Sobre', 'Serviços', 'Contato'],
     },
     shipped: {
       label: 'Encarte',
