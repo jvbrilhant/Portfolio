@@ -79,17 +79,19 @@ const altHref = new URL(altPath, Astro.site).href;
     </div>
 
     <header class="site-header">
-      <a class="logo" href={home} aria-label="Brilhante: home">
-        <span class="logo-disc" aria-hidden="true"></span>
-        Brilhante
-      </a>
-      <nav class="nav" aria-label="Main">
-        <a href={`${home}#work`}>{s.nav.work}</a>
-        <a href={`${home}#shipped`}>{s.nav.shipped}</a>
-        <a href={`${home}#about`}>{s.nav.about}</a>
-        <a href={`${home}#services`}>{s.nav.services}</a>
-        <a href={`${home}#contact`}>{s.nav.contact}</a>
-      </nav>
+      <div class="menu">
+        <a class="logo" href={home} aria-label="Brilhante: home">
+          <span class="logo-disc" aria-hidden="true"></span>
+          Brilhante
+        </a>
+        <nav class="nav" aria-label="Main">
+          {s.tracks.names.map((n, i) => (
+            <a href={`${home}${['#work', '#tracks', '#shipped', '#about', '#services', '#contact'][i]}`} data-n={i + 1}>
+              <span>{String(i + 1).padStart(2, '0')}</span> {n}
+            </a>
+          ))}
+        </nav>
+      </div>
       <a class="lang" href={altPath} hreflang={other} aria-label={s.langLabel} title={s.langSide} data-lang-switch>
         <span class="lang-disc" aria-hidden="true">
           <b class="lang-face">{lang === 'en' ? 'A' : 'B'}</b>
@@ -187,93 +189,118 @@ const altHref = new URL(altPath, Astro.site).href;
       }
 
 
-      // Needle trail: a groove that follows the mouse. Colour comes from the surface under the
-      // pointer ([data-trail]): the playing record's label on dark areas, or a tone that
-      // cream on the purple panels, purple on the cream and lilac ones; it inverts against the type in the hero. Off over the
-      // shelf and the tracklist, on touch screens and with reduced motion.
+      // Needle trail: a cream groove that follows the mouse, drawn as one smooth tapered ribbon.
+      // On the dark hero it inverts against the big type; on the purple and cream panels and on
+      // the project pages it is plain. Off over the shelf and the tracklist, on touch screens
+      // and with reduced motion.
       const trailCanvas = document.querySelector<HTMLCanvasElement>('.trail');
       if (trailCanvas && !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         const root = document.documentElement;
         root.classList.add('trail-on');
         const ctx = trailCanvas.getContext('2d')!;
-        type Pt = { x: number; y: number; t: number; w: number; c: string };
+        type Pt = { x: number; y: number; t: number; w: number };
         let pts: Pt[] = [];
         let dpr = 1;
         let raf = 0;
-        let lastT = 0;
-        const LIFE = 650;
+        let last = 0;
+        let mx = 0, my = 0, hx = 0, hy = 0, w = 6;
+        let colour = '';
+        let on = false;
+        const LIFE = 720;
         const size = () => {
           dpr = Math.min(2, window.devicePixelRatio || 1);
           trailCanvas.width = Math.round(window.innerWidth * dpr);
           trailCanvas.height = Math.round(window.innerHeight * dpr);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
         };
         size();
         window.addEventListener('resize', size);
-        const hex = (h: string) => {
-          const m = /^#?([0-9a-f]{6})$/i.exec(h.trim());
-          return m ? '#' + m[1] : '#c3a4ff';
-        };
-        const colourFor = (el: Element | null) => {
-          const mode = el?.closest?.('[data-trail]')?.getAttribute('data-trail');
-          if (mode === 'rec') return hex(root.style.getPropertyValue('--record') || '#c3a4ff');
-          if (mode === 'purple') return '#2a0b4e';
-          if (mode === 'cream') return '#efe7d8';
-          return '';
-        };
-        const draw = (now: number) => {
+        // [data-trail]: "rec" = dark hero (inverts), "purple"/"cream" = plain strokes,
+        // "off" = nothing; anything without it (project pages) gets a plain cream stroke.
+        const modeFor = (el: Element | null) => el?.closest?.('[data-trail]')?.getAttribute('data-trail') ?? 'default';
+        const frame = (now: number) => {
           raf = 0;
-          pts = pts.filter((p) => now - p.t < LIFE);
-          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-          for (let i = 1; i < pts.length; i++) {
-            const a = pts[i - 1];
-            const b = pts[i];
-            if (a.c !== b.c) continue;
-            const life = 1 - (now - b.t) / LIFE;
-            ctx.strokeStyle = b.c;
-            ctx.lineWidth = Math.max(0.5, b.w * Math.pow(life, 0.8));
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
+          const dt = Math.min(48, now - (last || now - 16));
+          last = now;
+          if (on) {
+            const k = 1 - Math.pow(1 - 0.34, dt / 16.7);
+            const px = hx, py = hy;
+            hx += (mx - hx) * k;
+            hy += (my - hy) * k;
+            const d = Math.hypot(hx - px, hy - py);
+            if (d > 0.8) {
+              // slow = thick (the needle sits in the groove), fast = thin; eased so it never jumps
+              const target = 5 + 21 * Math.max(0, 1 - d / dt / 1.1);
+              w += (target - w) * 0.12;
+              pts.push({ x: hx, y: hy, t: now, w });
+            }
           }
-          if (pts.length) raf = requestAnimationFrame(draw);
+          while (pts.length && now - pts[0].t > LIFE) pts.shift();
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          const n = pts.length;
+          if (n > 1) {
+            const L: number[][] = [];
+            const R: number[][] = [];
+            for (let i = 0; i < n; i++) {
+              const a = pts[Math.max(0, i - 1)];
+              const b = pts[Math.min(n - 1, i + 1)];
+              const tx = b.x - a.x;
+              const ty = b.y - a.y;
+              const len = Math.hypot(tx, ty) || 1;
+              const life = Math.max(0, 1 - (now - pts[i].t) / LIFE);
+              const h = (pts[i].w / 2) * Math.pow(life, 0.85);
+              L.push([pts[i].x - (ty / len) * h, pts[i].y + (tx / len) * h]);
+              R.push([pts[i].x + (ty / len) * h, pts[i].y - (tx / len) * h]);
+            }
+            ctx.fillStyle = colour;
+            ctx.beginPath();
+            ctx.moveTo(L[0][0], L[0][1]);
+            for (let i = 1; i < n - 1; i++) {
+              ctx.quadraticCurveTo(L[i][0], L[i][1], (L[i][0] + L[i + 1][0]) / 2, (L[i][1] + L[i + 1][1]) / 2);
+            }
+            ctx.lineTo(L[n - 1][0], L[n - 1][1]);
+            const head = pts[n - 1];
+            ctx.arc(head.x, head.y, Math.hypot(L[n - 1][0] - head.x, L[n - 1][1] - head.y), Math.atan2(L[n - 1][1] - head.y, L[n - 1][0] - head.x), Math.atan2(R[n - 1][1] - head.y, R[n - 1][0] - head.x), true);
+            for (let i = n - 2; i > 0; i--) {
+              ctx.quadraticCurveTo(R[i][0], R[i][1], (R[i][0] + R[i - 1][0]) / 2, (R[i][1] + R[i - 1][1]) / 2);
+            }
+            ctx.lineTo(R[0][0], R[0][1]);
+            ctx.closePath();
+            ctx.fill();
+          }
+          if (n || (on && Math.hypot(mx - hx, my - hy) > 0.8)) raf = requestAnimationFrame(frame);
+        };
+        const start = () => {
+          if (!raf) {
+            last = 0;
+            raf = requestAnimationFrame(frame);
+          }
         };
         window.addEventListener(
           'pointermove',
           (e) => {
             if (e.pointerType && e.pointerType !== 'mouse') return;
-            const under = document.elementFromPoint(e.clientX, e.clientY);
-            const c = colourFor(under);
-            // Over the dark hero the trail inverts against the big type; on the panels it is plain.
-            trailCanvas.style.mixBlendMode = under?.closest?.('[data-trail="rec"]') ? 'difference' : 'normal';
-            const now = performance.now();
-            if (!c) {
+            const mode = modeFor(document.elementFromPoint(e.clientX, e.clientY));
+            if (mode === 'off') {
+              on = false;
               pts = [];
               return;
             }
-            const prev = pts[pts.length - 1];
-            let w = 5;
-            if (prev) {
-              const dx = e.clientX - prev.x;
-              const dy = e.clientY - prev.y;
-              const d = Math.hypot(dx, dy);
-              if (d < 2) return;
-              const speed = d / Math.max(1, now - lastT); // px per ms
-              // slow = thick (the needle sits in the groove), fast = thin
-              w = 4 + 26 * Math.max(0, 1 - speed / 1.4);
-              w = prev.w + (w - prev.w) * 0.35;
+            trailCanvas.style.mixBlendMode = mode === 'rec' ? 'difference' : 'normal';
+            colour = mode === 'purple' ? '#1d0839' : '#efe7d8';
+            if (!on) {
+              hx = e.clientX;
+              hy = e.clientY;
+              on = true;
             }
-            lastT = now;
-            pts.push({ x: e.clientX, y: e.clientY, t: now, w, c });
-            if (pts.length > 90) pts.shift();
-            if (!raf) raf = requestAnimationFrame(draw);
+            mx = e.clientX;
+            my = e.clientY;
+            start();
           },
           { passive: true },
         );
         const clear = () => {
+          on = false;
           pts = [];
         };
         root.addEventListener('mouseleave', clear);

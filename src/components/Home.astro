@@ -142,7 +142,6 @@ const name = 'Brilhante';
               <span class="dl-cat">{p.cat}</span>
               <span class="dl-title">{p[lang].title}</span>
               <span class="dl-client">{p[lang].client}</span>
-              <span class="dl-year">{p.year}</span>
             </a>
           </li>
         ))}
@@ -159,28 +158,17 @@ const name = 'Brilhante';
         <h2 class="section-title">{s.shipped.title}</h2>
         <p class="section-intro">{s.shipped.intro}</p>
       </div>
-      <ol class="notes">
-        {s.shipped.stats.map((st) => {
-          // Results that came from a record on the shelf link to it.
-          const slug = (st as { project?: string }).project;
-          const rec = slug ? projects.find((p) => p.slug === slug) : undefined;
-          return (
-            <li class="note reveal">
-              <p class="note-v">
-                {st.value}
-                {st.unit && <small>{st.unit}</small>}
-              </p>
-              <p class="note-t">{st.text}</p>
-              {rec && (
-                <a class="note-rec" href={projectPath(lang, rec.slug)} style={`--c:${rec.label}`}>
-                  <span class="note-disc" aria-hidden="true"></span>
-                  <span>{rec.cat} · {rec[lang].title}</span>
-                </a>
-              )}
-            </li>
-          );
-        })}
-      </ol>
+      <div class="stats">
+        {s.shipped.stats.map((st) => (
+          <div class="stat reveal">
+            <p class="v">
+              {st.value}
+              {st.unit && <small>{st.unit}</small>}
+            </p>
+            <p class="t">{st.text}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -292,13 +280,6 @@ const name = 'Brilhante';
       </div>
     </div>
   </section>
-  <nav class="side-index" aria-label={s.tracks.index} data-side-index>
-    {s.tracks.names.map((n, i) => (
-      <a href={['#work', '#tracks', '#shipped', '#about', '#services', '#contact'][i]} data-n={i + 1}>
-        <span>{String(i + 1).padStart(2, '0')}</span> {n}
-      </a>
-    ))}
-  </nav>
 </Layout>
 
 <script>
@@ -827,7 +808,7 @@ const name = 'Brilhante';
     ctrl.signal.addEventListener('abort', () => ro.disconnect());
 
     // Side index: which "track" is on screen. Hidden until the shelf is behind us.
-    const nav = document.querySelector<HTMLElement>('[data-side-index]');
+    const nav = document.querySelector<HTMLElement>('.site-header .nav');
     const marks = ['work', 'tracks', 'shipped', 'about', 'services', 'contact'].map((id) => document.getElementById(id));
     if (nav) {
       const links = Array.from(nav.querySelectorAll<HTMLElement>('a'));
@@ -839,10 +820,9 @@ const name = 'Brilhante';
         marks.forEach((m, i) => {
           if (m && m.getBoundingClientRect().top <= line) on = i + 1;
         });
-        // the shelf's own box ends where the tracklist begins
-        const shelf = marks[0];
-        const inShelf = shelf ? shelf.getBoundingClientRect().bottom > window.innerHeight * 0.5 : false;
-        nav.classList.toggle('on', on >= 2 && on < 6 && !inShelf);
+        // the shelf is track 1 only once its own box fills the screen
+        const shelf = document.getElementById('work');
+        if (shelf && shelf.getBoundingClientRect().top > window.innerHeight * 0.5) on = 0;
         links.forEach((a, i) => a.toggleAttribute('aria-current', i + 1 === on));
         links.forEach((a, i) => a.classList.toggle('is-active', i + 1 === on));
       };
